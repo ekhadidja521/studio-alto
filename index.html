@@ -367,7 +367,7 @@ function viewHome() {
     + '<div class="stat"><b>' + (rec ? rec.analysis.inTune + '%' : "—") + '</b><span>justesse dernière prise</span></div>'
     + '<div class="stat"><b>' + (aq == null ? "—" : aq + "%") + '</b><span>moyenne quiz</span></div>'
     + '</div>'
-    + '<div class="section">Priorités du trimestre</div>'
+    + '<div class="section">Priorités du semestre</div>'
     + '<div class="card"><p class="muted small" style="margin:0 0 10px">Objectifs de l\'année, ' + BULLETIN.periode + '.</p>'
     + BULLETIN.priorites.map(p => '<div class="item" style="background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0" data-go="plan"><div style="flex:1"><div class="t">' + esc(p.t) + '</div><div class="s">' + esc(p.tag) + '</div></div><div style="color:var(--amber)">›</div></div>').join("")
     + '</div>'
@@ -389,12 +389,12 @@ viewHome.after = () => {
 function viewBulletin() {
   const ph = S.bulletin.photoId;
   return header("Mon projet", BULLETIN.annee + " · " + BULLETIN.periode)
-    + '<div class="card"><div class="spread"><div><div class="t" style="font-weight:600">' + esc(BULLETIN.classe) + '</div><div class="muted small">Pas de bulletin ce trimestre</div></div><span class="badge">2C1</span></div>'
+    + '<div class="card"><div class="spread"><div><div class="t" style="font-weight:600">' + esc(BULLETIN.classe) + '</div><div class="muted small">Semestre 1 · pas d’appréciation écrite</div></div><span class="badge">2C1</span></div>'
     + '<div class="chips" style="margin-top:12px">' + BULLETIN.matieres.map(m => '<span class="qchip">' + esc(m) + '</span>').join("") + '</div></div>'
     + '<div class="section">Ce sur quoi on travaille</div>'
     + '<div class="card">'
     + BULLETIN.priorites.map(p => '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="spread"><b style="font-size:15px">' + esc(p.t) + '</b><span class="badge">' + esc(p.tag) + '</span></div><p class="muted small" style="margin:6px 0 0">' + esc(p.d) + '</p></div>').join("")
-    + '<p class="tiny muted" style="margin:12px 0 0">Il n’y a pas de bulletin au 1er trimestre : ces quatre points forment le plan de travail de l’année, à ajuster avec le professeur.</p>'
+    + '<p class="tiny muted" style="margin:12px 0 0">Le conservatoire travaille au semestre et sans appréciation écrite : ces quatre points forment le plan de travail, à ajuster avec le professeur.</p>'
     + '</div>'
     + '<div class="section">Mes consignes de cours</div>'
     + '<div class="card">'
